@@ -91,7 +91,7 @@
                 null, {# rows_affected not available in Databricks #}
                 {{ test.failures if test.failures is not none and test.failures != '' else 'null' }}, {# failures #}
                 '{{ test.message | replace("\\", "\\\\") | replace("'", "\\'") | replace('"', '\\"') | replace("\n", "\\n") }}', {# message #}
-                {{ adapter.dispatch('parse_json', 'dbt_artifacts')(tojson(test.adapter_response) | replace("\\", "\\\\") | replace("'", "\\'") | replace('"', '\\"')) }}, {# adapter_response #}
+                {{ adapter.dispatch('parse_json', 'dbt_artifacts')('"""' ~ (tojson(test.adapter_response) | replace("\\", "\\\\") | replace("'", "\\'") | replace('"', '\\"')) ~ '"""') }}, {# adapter_response #}
 
                 {#- dbt Core puts compiled SQL on the result's node; the Fusion engine puts it on the result. -#}
                 {% set compiled_code = test.node.compiled_code or test.compiled_code %}

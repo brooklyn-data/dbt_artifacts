@@ -69,12 +69,12 @@
                     '{{ snapshot.original_file_path | replace('\\', '\\\\') }}', {# path #}
                     '{{ snapshot.checksum.checksum | replace('\\', '\\\\') }}', {# checksum #}
                     '{{ snapshot.config.strategy }}', {# strategy #}
-                    {{ adapter.dispatch('parse_json', 'dbt_artifacts')(tojson(snapshot.config.meta)) }}, {# meta #}
+                    {{ adapter.dispatch('parse_json', 'dbt_artifacts')('"""' ~ (tojson(snapshot.config.meta)) ~ '"""') }}, {# meta #}
                     '{{ snapshot.alias }}', {# alias #}
                     {% if var('dbt_artifacts_exclude_all_results', false) %}
                         null
                     {% else %}
-                        {{ adapter.dispatch('parse_json', 'dbt_artifacts')(tojson(snapshot) | replace("\\", "\\\\") | replace("'","\\'") | replace('"', '\\"')) }} {# all_results #}
+                        {{ adapter.dispatch('parse_json', 'dbt_artifacts')('"""' ~ (tojson(snapshot) | replace("\\", "\\\\") | replace("'","\\'") | replace('"', '\\"')) ~ '"""') }} {# all_results #}
                     {% endif %}
                 )
                 {%- if not loop.last %},{%- endif %}

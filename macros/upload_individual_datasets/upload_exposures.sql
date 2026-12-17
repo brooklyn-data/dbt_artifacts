@@ -61,7 +61,7 @@
                     '{{ run_started_at }}', {# run_started_at #}
                     '{{ exposure.name | replace("'","\\'") }}', {# name #}
                     '{{ exposure.type }}', {# type #}
-                    {{ adapter.dispatch('parse_json', 'dbt_artifacts')(tojson(exposure.owner) | replace("'","\\'")) }}, {# owner #}
+                    {{ adapter.dispatch('parse_json', 'dbt_artifacts')('"""' ~ (tojson(exposure.owner) | replace("'","\\'")) ~ '"""') }}, {# owner #}
                     '{{ exposure.maturity }}', {# maturity #}
                     '{{ exposure.original_file_path | replace('\\', '\\\\') }}', {# path #}
                     """{{ exposure.description | replace("'","\\'") }}""", {# description #}
@@ -72,7 +72,7 @@
                     {% if var('dbt_artifacts_exclude_all_results', false) %}
                         null
                     {% else %}
-                        {{ adapter.dispatch('parse_json', 'dbt_artifacts')(tojson(exposure) | replace("\\", "\\\\") | replace("'", "\\'") | replace('"', '\\"')) }} {# all_results #}
+                        {{ adapter.dispatch('parse_json', 'dbt_artifacts')('"""' ~ (tojson(exposure) | replace("\\", "\\\\") | replace("'", "\\'") | replace('"', '\\"')) ~ '"""') }} {# all_results #}
                     {% endif %}
                 )
                 {%- if not loop.last %},{%- endif %}

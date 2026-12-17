@@ -61,12 +61,12 @@
                     '{{ seed.package_name }}', {# package_name #}
                     '{{ seed.original_file_path | replace('\\', '\\\\') }}', {# path #}
                     '{{ seed.checksum.checksum | replace('\\', '\\\\')}}', {# checksum #}
-                    {{ adapter.dispatch('parse_json', 'dbt_artifacts')(tojson(seed.config.meta)) }}, {# meta #}
+                    {{ adapter.dispatch('parse_json', 'dbt_artifacts')('"""' ~ (tojson(seed.config.meta)) ~ '"""') }}, {# meta #}
                     '{{ seed.alias }}', {# alias #}
                     {% if var('dbt_artifacts_exclude_all_results', false) %}
                         null
                     {% else %}
-                        {{ adapter.dispatch('parse_json', 'dbt_artifacts')(tojson(seed) | replace("\\", "\\\\") | replace("'","\\'") | replace('"', '\\"')) }} {# all_results #}
+                        {{ adapter.dispatch('parse_json', 'dbt_artifacts')('"""' ~ (tojson(seed) | replace("\\", "\\\\") | replace("'","\\'") | replace('"', '\\"')) ~ '"""') }} {# all_results #}
                     {% endif %}
                 )
                 {%- if not loop.last %},{%- endif %}
