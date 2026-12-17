@@ -76,12 +76,12 @@
                     '{{ model_copy.checksum.checksum | replace('\\', '\\\\') }}', {# checksum #}
                     '{{ model_copy.config.materialized }}', {# materialization #}
                     {{ tojson(model_copy.tags) }}, {# tags #}
-                    {{ adapter.dispatch('parse_json', 'dbt_artifacts')(tojson(model_copy.config.meta)) }}, {# meta #}
+                    {{ adapter.dispatch('parse_json', 'dbt_artifacts')('"""' ~ (tojson(model_copy.config.meta)) ~ '"""') }}, {# meta #}
                     '{{ model_copy.alias }}', {# alias #}
                     {% if var('dbt_artifacts_exclude_all_results', false) %}
                         null
                     {% else %}
-                        {{ adapter.dispatch('parse_json', 'dbt_artifacts')(tojson(model_copy) | replace("\\", "\\\\") | replace("'","\\'") | replace('"', '\\"')) }} {# all_results #}
+                        {{ adapter.dispatch('parse_json', 'dbt_artifacts')('"""' ~ (tojson(model_copy) | replace("\\", "\\\\") | replace("'","\\'") | replace('"', '\\"')) ~ '"""') }} {# all_results #}
                     {% endif %},
                     {{ "'" ~ model_copy.group | replace("'", "\\'") ~ "'" if model_copy.group else 'null' }} {# owner_group #}
                 )

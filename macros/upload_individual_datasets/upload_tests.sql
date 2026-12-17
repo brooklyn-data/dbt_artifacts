@@ -57,7 +57,7 @@
                     {% if var('dbt_artifacts_exclude_all_results', false) %}
                         null
                     {% else %}
-                        {{ adapter.dispatch('parse_json', 'dbt_artifacts')(tojson(test) | replace("\\", "\\\\") | replace("'","\\'") | replace('"', '\\"')) }} {# all_fields #}
+                        {{ adapter.dispatch('parse_json', 'dbt_artifacts')('"""' ~ (tojson(test) | replace("\\", "\\\\") | replace("'","\\'") | replace('"', '\\"')) ~ '"""') }} {# all_fields #}
                     {% endif %}
                 )
                 {%- if not loop.last %},{%- endif %}
