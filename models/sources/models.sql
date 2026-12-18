@@ -1,4 +1,4 @@
-/* Bigquery won't let us `where` without `from` so we use this workaround */
+{# Bigquery won't let us `where` without `from` so we use this workaround #}
 with dummy_cte as (select 1 as foo)
 
 select
@@ -20,7 +20,8 @@ select
     cast(null as {{ type_array() }}) as tags,
     cast(null as {{ type_json() }}) as meta,
     cast(null as {{ type_string() }}) as alias,
-    cast(null as {{ type_json() }}) as all_results
+    cast(null as {{ type_json() }}) as all_results,
+    cast(null as {{ type_string() }}) as owner_group
 from dummy_cte
 where 1 = 0
 

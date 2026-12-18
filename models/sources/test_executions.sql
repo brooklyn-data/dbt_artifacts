@@ -1,4 +1,4 @@
-/* Bigquery won't let us `where` without `from` so we use this workaround */
+{# Bigquery won't let us `where` without `from` so we use this workaround #}
 with
     dummy_cte as (
 
@@ -19,5 +19,7 @@ select
     , cast(null as {{ type_int() }}) as failures
     , cast(null as {{ type_string() }}) as message
     , cast(null as {{ type_json() }}) as adapter_response
+    , cast(null as {{ dbt_artifacts.type_long_string() }}) as compiled_sql
+    , cast(null as {{ type_string() }}) as audit_table_name
 from dummy_cte
 where 1 = 0
