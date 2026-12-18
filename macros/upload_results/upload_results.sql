@@ -30,12 +30,12 @@
         {% endif %}
 
         {#
-            Rows per insert statement. BigQuery and Trino get smaller chunks because their query-text limits
+            Rows per insert statement. BigQuery, Redshift and Trino get smaller chunks because their query-text limits
             (Trino's query.max-length, for example) reject large inserts. dbt_artifacts_insert_batch_size
             overrides these per dataset: its keys are 'models', 'default' (every other dataset) or a dataset
             name, and any key it leaves out keeps the value below.
         #}
-        {% set small_batches = target.type in ['bigquery', 'trino'] %}
+        {% set small_batches = target.type in ['bigquery', 'redshift', 'trino'] %}
         {% set batch_sizes = {
             'models': 50 if small_batches else 100,
             'default': 300 if small_batches else 5000

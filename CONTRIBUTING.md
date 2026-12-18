@@ -43,7 +43,7 @@ and describe the desired behavior. Pull requests welcome.
     ```
 
 You only need cloud warehouse credentials (Snowflake / BigQuery /
-Databricks) if you intend to test against those. Most contributors can
+Databricks / Redshift) if you intend to test against those. Most contributors can
 get useful signal from the local-runnable warehouses alone.
 
 ### One-time setup

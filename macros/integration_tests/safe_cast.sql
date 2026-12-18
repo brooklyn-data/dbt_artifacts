@@ -8,7 +8,8 @@
       'bigquery': 'STRING',
       'snowflake': 'VARCHAR',
       'databricks': 'STRING',
-      'trino': 'VARCHAR'
+      'trino': 'VARCHAR',
+      'redshift': 'VARCHAR(65535)'
     },
     'integer': {
       'postgres': 'NUMERIC',
@@ -16,7 +17,8 @@
       'bigquery': 'FLOAT64',
       'snowflake': 'FLOAT',
       'databricks': 'DOUBLE',
-      'trino': 'DOUBLE'
+      'trino': 'DOUBLE',
+      'redshift': 'INTEGER'
     },
     'date': {
       'postgres': 'DATE',
@@ -24,7 +26,8 @@
       'bigquery': 'DATE',
       'snowflake': 'DATE',
       'databricks': 'DATE',
-      'trino': 'DATE'
+      'trino': 'DATE',
+      'redshift': 'DATE'
     },
     'timestamp': {
       'postgres': 'TIMESTAMP',
@@ -32,15 +35,21 @@
       'bigquery': 'TIMESTAMP',
       'snowflake': 'TIMESTAMP',
       'databricks': 'TIMESTAMP',
-      'trino': 'TIMESTAMP'
+      'trino': 'TIMESTAMP',
+      'redshift': 'TIMESTAMP'
     }
   } %}
 
-  {% if execute %}
+  {% set adapters_with_type_overrides = ['redshift'] %}
+  {% set mapped_type = logical_type_map.get(sql_type_or_logical, {}).get(adapter) %}
+
+  {% if adapter in adapters_with_type_overrides and mapped_type is not none %}
+    {% set resolved_type = mapped_type %}
+  {% elif execute %}
     {% set resolved_type = (
       api.Column.translate_type(sql_type_or_logical)
       if api.Column is defined and api.Column.translate_type is defined
-      else logical_type_map.get(sql_type_or_logical, {}).get(adapter, sql_type_or_logical)
+      else mapped_type or sql_type_or_logical
     ) %}
   {% else %}
     {% set resolved_type = sql_type_or_logical %}

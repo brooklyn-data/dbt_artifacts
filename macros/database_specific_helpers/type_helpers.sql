@@ -26,6 +26,10 @@
    json
 {% endmacro %}
 
+{% macro redshift__type_json() %}
+   {{ return(dbt_artifacts.redshift__type_string()) }}
+{% endmacro %}
+
 {#- ARRAY -#}
 
 {% macro type_array() %}
@@ -48,7 +52,11 @@
    array(varchar)
 {% endmacro %}
 
-{#- NUMERIC -#}%}
+{% macro redshift__type_array() %}
+   {{ return(dbt_artifacts.redshift__type_string()) }}
+{% endmacro %}
+
+{#- NUMERIC -#}
 
 {% macro type_numeric() %}
     {{ return(adapter.dispatch('type_numeric', 'dbt_artifacts')()) }}
@@ -60,6 +68,21 @@
 
 {% macro trino__type_numeric() %}
    double
+{% endmacro %}
+
+{#- STRING -#}
+
+{% macro type_string() %}
+   {{ return(adapter.dispatch('type_string', 'dbt_artifacts')()) }}
+{% endmacro %}
+
+{% macro default__type_string() %}
+   {{ return(api.Column.translate_type("string")) }}
+{% endmacro %}
+
+{# Redshift maps TEXT to varchar(256). Use the table column limit in CTAS. #}
+{% macro redshift__type_string() %}
+   {{ return('varchar(65535)') }}
 {% endmacro %}
 
 {#- LONG STRING -#}
@@ -76,4 +99,8 @@
 
 {% macro sqlserver__type_long_string() %}
    varchar(max)
+{% endmacro %}
+
+{% macro redshift__type_long_string() %}
+   {{ return(dbt_artifacts.redshift__type_string()) }}
 {% endmacro %}

@@ -26,6 +26,9 @@ The package currently supports
 - SQL Server :white_check_mark:
 - Trino :white_check_mark:
 - DuckDB :white_check_mark:
+- Redshift :white_check_mark:
+
+Redshift stores JSON and arrays as text. Each string column can hold up to 65,535 bytes, including compiled SQL and serialized artifacts. Reducing the insert batch size cannot make an oversized value fit.
 
 Models included:
 
@@ -260,7 +263,7 @@ dbt build --vars '{"dbt_artifacts_upload_manifest": true}'
 
 ### Upload batch size
 
-The on-run-end hook inserts each dataset in chunks, one `insert` statement per chunk. By default a chunk holds 100 rows for `models` and 5,000 rows for every other dataset. On BigQuery and Trino the defaults are 50 and 300, and 100 for `test_executions`, whose rows include each test's compiled SQL, because their limits on query text length reject larger inserts. On Trino the limit is the `query.max-length` setting, and an insert over it fails with `QUERY_TEXT_TOO_LARGE`.
+The on-run-end hook inserts each dataset in chunks, one `insert` statement per chunk. By default a chunk holds 100 rows for `models` and 5,000 rows for every other dataset. On BigQuery, Redshift and Trino the defaults are 50 and 300, and 100 for `test_executions`, whose rows include each test's compiled SQL, because their limits on query text length reject larger inserts. On Trino the limit is the `query.max-length` setting, and an insert over it fails with `QUERY_TEXT_TOO_LARGE`.
 
 If an insert still fails because it is too large, or you want fewer statements, set `dbt_artifacts_insert_batch_size`. Its keys are `models`, `default` (every other dataset), or any dataset name, such as `test_executions`. Keys you leave out keep their defaults:
 
