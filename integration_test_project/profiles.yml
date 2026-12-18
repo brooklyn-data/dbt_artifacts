@@ -79,13 +79,13 @@ dbt_artifacts:
       threads: 8
     redshift:
       type: redshift
-      host: "{{ env_var('DBT_ENV__REDSHIFT__HOST') }}"
+      host: "{{ env_var('DBT_ENV_SECRET_REDSHIFT_TEST_HOST') }}"
       port: "{{ env_var('DBT_ENV__REDSHIFT__PORT', 5439) | int }}"
-      dbname: "{{ env_var('DBT_ENV__REDSHIFT__DBNAME', 'main') }}"
-      schema: "{{ env_var('DBT_ENV__REDSHIFT__SCHEMA', 'public') }}"
+      dbname: "{{ env_var('DBT_ENV_SECRET_REDSHIFT_TEST_DBNAME') }}"
+      schema: "{{ env_var('DBT_ENV_SECRET_REDSHIFT_TEST_SCHEMA') }}"
       connect_timeout: "{{ env_var('DBT_ENV__REDSHIFT__CONNECT_TIMEOUT', 100) | int }}"
-      sslmode: "{{ env_var('DBT_ENV__REDSHIFT__SSL_MODE', 'prefer') }}"
+      sslmode: "{{ env_var('DBT_ENV__REDSHIFT__SSL_MODE', 'verify-full') }}"
       ra3_node: "{{ env_var('DBT_ENV__REDSHIFT__RA3_NODE', False) | as_bool }}"
       threads: "{{ env_var('DBT_ENV__REDSHIFT__THREADS', 8) | int }}"
-      user: "{{ env_var('DBT_ENV__REDSHIFT__USER') }}"
-      password: "{{ env_var('DBT_ENV__REDSHIFT__PASSWORD') }}"
+      user: "{{ env_var('DBT_ENV_SECRET_REDSHIFT_TEST_USER') }}"
+      password: "{{ env_var('DBT_ENV_SECRET_REDSHIFT_TEST_PASSWORD') }}"

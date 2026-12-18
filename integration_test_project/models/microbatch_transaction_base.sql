@@ -4,6 +4,9 @@
     )
 }}
 
+{# Redshift's unqualified numeric rounds the seed's unit prices to whole numbers. #}
+{% set price_type = 'decimal(18, 2)' if target.type == 'redshift' else dbt_artifacts.type_numeric() %}
+
 with
     mb_transactions as (
         select
@@ -15,7 +18,7 @@ with
             {{ dbt_artifacts.safe_cast('store_id', 'integer') }} as store_id,
             {{ dbt_artifacts.safe_cast('store_location', 'string') }} as store_location,
             {{ dbt_artifacts.safe_cast('product_id', 'integer') }} as product_id,
-            {{ dbt_artifacts.safe_cast('unit_price', dbt_artifacts.type_numeric() ) }} as unit_price,
+            {{ dbt_artifacts.safe_cast('unit_price', price_type) }} as unit_price,
             {{ dbt_artifacts.safe_cast('product_category', 'string') }} as product_category,
             {{ dbt_artifacts.safe_cast('product_type', 'string') }} as product_type,
             {{ dbt_artifacts.safe_cast('product_detail', 'string') }} as product_detail

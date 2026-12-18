@@ -27,7 +27,7 @@
 {% endmacro %}
 
 {% macro redshift__type_json() %}
-   varchar(max)
+   {{ return(dbt_artifacts.redshift__type_string()) }}
 {% endmacro %}
 
 {#- ARRAY -#}
@@ -53,7 +53,7 @@
 {% endmacro %}
 
 {% macro redshift__type_array() %}
-   varchar(max)
+   {{ return(dbt_artifacts.redshift__type_string()) }}
 {% endmacro %}
 
 {#- NUMERIC -#}
@@ -80,8 +80,9 @@
    {{ return(api.Column.translate_type("string")) }}
 {% endmacro %}
 
+{# Redshift maps TEXT to varchar(256). Use the table column limit in CTAS. #}
 {% macro redshift__type_string() %}
-   varchar(max)
+   {{ return('varchar(65535)') }}
 {% endmacro %}
 
 {#- LONG STRING -#}
@@ -101,5 +102,5 @@
 {% endmacro %}
 
 {% macro redshift__type_long_string() %}
-   {{ return(redshift__type_string()) }}
+   {{ return(dbt_artifacts.redshift__type_string()) }}
 {% endmacro %}
